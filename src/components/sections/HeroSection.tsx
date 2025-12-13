@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import NextImage from 'next/image';
 import { promotions } from '@/data/products';
 import PromotionCard from '@/components/ui/PromotionCard';
 
@@ -27,12 +28,9 @@ const HeroSection: React.FC = () => {
   };
 
   return (
-    <section className="relative pt-20 sm:pt-24 pb-8 sm:pb-12 overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 bg-[#FFF4EC]">
-        <div className="absolute top-20 left-10 w-32 h-32 bg-[#FF6B00]/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-40 h-40 bg-[#FF6B00]/10 rounded-full blur-3xl" />
-      </div>
+    <section className="relative pt-20 sm:pt-24 pb-8 sm:pb-12 overflow-hidden bg-[#FFF4EC]">
+      {/* Background Pattern Removed for Banners */}
+
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Slider Container */}
@@ -80,11 +78,10 @@ const HeroSection: React.FC = () => {
               <button
                 key={index}
                 onClick={() => goToSlide(index)}
-                className={`transition-all duration-300 rounded-full ${
-                  index === activeIndex
-                    ? 'w-8 h-3 bg-[#FF6B00]'
-                    : 'w-3 h-3 bg-gray-300 hover:bg-gray-400'
-                }`}
+                className={`transition-all duration-300 rounded-full ${index === activeIndex
+                  ? 'w-8 h-3 bg-[#FF6B00]'
+                  : 'w-3 h-3 bg-gray-300 hover:bg-gray-400'
+                  }`}
                 aria-label={`Go to slide ${index + 1}`}
               />
             ))}
@@ -94,21 +91,28 @@ const HeroSection: React.FC = () => {
         {/* Features */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8 sm:mt-12">
           {[
-            { icon: '🚀', title: 'Tez yetkazib berish', desc: '30 daqiqada' },
-            { icon: '⭐', title: 'Yuqori sifat', desc: 'Yangi mahsulotlar' },
-            { icon: '💰', title: 'Arzon narxlar', desc: 'Eng yaxshi takliflar' },
-            { icon: '🎁', title: 'Bonuslar', desc: 'Har buyurtmada' }
+            { image: '/images/feature-delivery.png', title: 'Tez yetkazib berish', desc: '30 daqiqada' },
+            { image: '/images/feature-quality.png', title: 'Yuqori sifat', desc: 'Yangi mahsulotlar' },
+            { image: '/images/feature-low-price.png', title: 'Arzon narxlar', desc: 'Eng yaxshi takliflar' },
+            { image: '/images/feature-bonus.png', title: 'Bonuslar', desc: 'Har buyurtmada' }
           ].map((feature, index) => (
             <div
               key={index}
               className={`bg-white rounded-2xl p-4 sm:p-6 shadow-md card-hover animate-fadeInUp stagger-${index + 1}`}
               style={{ opacity: 0 }}
             >
-              <div className="w-12 h-12 bg-[#FFF4EC] rounded-xl flex items-center justify-center mb-3">
-                <span className="text-2xl">{feature.icon}</span>
+              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-[#FFF4EC] rounded-full flex items-center justify-center mb-4 mx-auto sm:mx-0">
+                <div className="relative w-12 h-12 sm:w-14 sm:h-14">
+                  <NextImage
+                    src={feature.image}
+                    alt={feature.title}
+                    fill
+                    className="object-contain"
+                  />
+                </div>
               </div>
-              <h3 className="font-bold text-[#1A1A1A] mb-1">{feature.title}</h3>
-              <p className="text-sm text-gray-500">{feature.desc}</p>
+              <h3 className="font-bold text-[#1A1A1A] mb-1 text-center sm:text-left">{feature.title}</h3>
+              <p className="text-sm text-gray-500 text-center sm:text-left">{feature.desc}</p>
             </div>
           ))}
         </div>
